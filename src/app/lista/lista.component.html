@@ -1,0 +1,28 @@
+<div class="contenedor">
+
+  <button (click)="cargarDatos()">
+    {{ elementos.length > 0 ? 'Borrar' : 'Cargar' }}
+  </button>
+
+  <div class="lista">
+
+    <!-- Pendiente -->
+    <p *ngIf="estado === 'pendiente'">
+      Pendiente...
+    </p>
+
+    <!-- Cargando -->
+    <p *ngIf="estado === 'cargando'">
+      Cargando...
+    </p>
+
+    <!-- Éxito -->
+    <ul *ngIf="estado === 'exito'">
+      <li *ngFor="let item of elementos">
+        {{ item }}
+      </li>
+    </ul>
+
+  </div>
+
+</div>
